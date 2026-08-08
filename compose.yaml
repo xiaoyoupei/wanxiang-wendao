@@ -1,0 +1,66 @@
+name: wanxiang-wendao
+
+services:
+  mysql:
+    image: ${MYSQL_IMAGE:?Set MYSQL_IMAGE in .env}
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:?Set MYSQL_DATABASE in .env}
+      MYSQL_USER: ${MYSQL_USER:?Set MYSQL_USER in .env}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
+    ports:
+      - "${MYSQL_BIND_ADDRESS:?Set MYSQL_BIND_ADDRESS in .env}:${MYSQL_PORT:?Set MYSQL_PORT in .env}:3306"
+    volumes:
+      - wendao_mysql_data:/var/lib/mysql
+      - ./server/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+      - ./server/migrations/002_project_learning.sql:/docker-entrypoint-initdb.d/002-project-learning.sql:ro
+      - ./server/migrations/003_story_season.sql:/docker-entrypoint-initdb.d/003-story-season.sql:ro
+      - ./server/migrations/004_learning_progress.sql:/docker-entrypoint-initdb.d/004-learning-progress.sql:ro
+      - ./server/migrations/005_authoritative_progression.sql:/docker-entrypoint-initdb.d/005-authoritative-progression.sql:ro
+      - ./server/migrations/006_learning_interaction.sql:/docker-entrypoint-initdb.d/006-learning-interaction.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u\"$$MYSQL_USER\" -p\"$$MYSQL_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+      start_period: 20s
+
+  server:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+      args:
+        NODE_IMAGE: ${NODE_IMAGE:?Set NODE_IMAGE in .env}
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+    ports:
+      - "${SERVER_BIND_ADDRESS:?Set SERVER_BIND_ADDRESS in .env}:${SERVER_PORT:?Set SERVER_PORT in .env}:${SERVER_PORT}"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      mysql:
+        condition: service_healthy
+      executor-image:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:' + process.env.SERVER_PORT + '/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 4s
+      retries: 10
+
+  executor-image:
+    build:
+      context: .
+      dockerfile: server/Dockerfile.executor
+      args:
+        PYTHON_IMAGE: ${PYTHON_IMAGE:?Set PYTHON_IMAGE in .env}
+    image: ${PROJECT_EXECUTOR_IMAGE:?Set PROJECT_EXECUTOR_IMAGE in .env}
+    command: ["python", "--version"]
+
+volumes:
+  wendao_mysql_data:

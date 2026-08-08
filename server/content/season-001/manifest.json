@@ -1,0 +1,27 @@
+{
+  "id": "season-001",
+  "title": "灵脉账影",
+  "subtitle": "万象宗外门异常交易调查",
+  "projectId": "python-data-insight",
+  "version": "1.0.0",
+  "dataset": {
+    "name": "ledger_anomalies.csv",
+    "version": "2026.07",
+    "description": "外门灵材交易脱敏样本，包含重复、缺失、异常金额和可疑交易标签。"
+  },
+  "chapters": [
+    "day-01.json",
+    "day-02.json",
+    "day-03.json",
+    "day-04.json",
+    "day-05.json"
+  ],
+  "weeklyChallenge": {
+    "id": "ledger-weekly-001",
+    "title": "周赛 · 灵脉真假账",
+    "summary": "实现 audit_transactions，找出需要复核的交易编号。",
+    "entryFunction": "audit_transactions",
+    "rewardTitle": "明镜司录",
+    "maxScore": 100
+  }
+}

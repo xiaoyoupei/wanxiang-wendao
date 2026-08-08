@@ -1,0 +1,30 @@
+{
+  "id": "day-04",
+  "day": 4,
+  "title": "敌对帮派的假账",
+  "scene": "workshop",
+  "focus": "特征工程、训练集划分与分类模型",
+  "opening": "陆惊尘主动送来一册假账样本，声称真正的幕后人就在万象宗内。他提出交易：你替他证明账本被伪造，他就交出灵石流向。",
+  "objective": "构造可解释特征，训练分类模型识别可疑交易，并避免数据泄漏。",
+  "npc": "lu-jingchen",
+  "hotspots": [
+    { "id": "forged-ledger", "label": "假账样本", "kind": "evidence", "x": 30, "y": 48, "evidence": "假账中的金额尾数和记录时段呈现规律性。" },
+    { "id": "feature-board", "label": "特征推演板", "kind": "clue", "x": 54, "y": 39, "evidence": "交易后才产生的调查结论不能作为训练特征。" },
+    { "id": "sealed-letter", "label": "密封交易函", "kind": "evidence", "x": 79, "y": 55, "evidence": "交易函显示有人提前知道了哪些记录会被标记。" },
+    { "id": "lu-jingchen", "label": "陆惊尘", "kind": "npc", "x": 67, "y": 70, "evidence": "陆惊尘愿意提供更多样本，但要求你暂不公开他的身份。" }
+  ],
+  "dailyTasks": [
+    { "id": "d4-split", "title": "划分训练与测试集", "detail": "固定随机种子并避免标签泄漏。", "reward": 18 },
+    { "id": "d4-train", "title": "训练基线分类器", "detail": "使用逻辑回归建立可解释基线。", "reward": 24 }
+  ],
+  "tavernQuest": { "id": "d4-tavern", "title": "密函的代价", "detail": "决定是否接受使者的保密条件。", "reward": 14 },
+  "codeMilestone": "train-classifier",
+  "decision": {
+    "prompt": "是否接受陆惊尘的交易？",
+    "choices": [
+      { "id": "accept-deal", "label": "接受并保密", "effect": "陆惊尘关系 +1，获得额外测试样本。" },
+      { "id": "report-deal", "label": "立即上报", "effect": "宗门声望 +1，但失去部分地下线索。" },
+      { "id": "verify-first", "label": "先验证样本", "effect": "不改变关系，必须完成更严格的数据检查。" }
+    ]
+  }
+}

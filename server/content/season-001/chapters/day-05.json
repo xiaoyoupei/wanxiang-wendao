@@ -1,0 +1,30 @@
+{
+  "id": "day-05",
+  "day": 5,
+  "title": "宗门公审",
+  "scene": "council",
+  "focus": "评估指标、错误分析与费曼讲解",
+  "opening": "议事厅钟声三响。长老、执事、酒馆掌柜与敌对帮派使者同时到场。你只有一次机会，用可复现的代码、证据链和清楚的解释说明谁在操纵灵材交易。",
+  "objective": "选择符合风险的评估指标，分析误判与漏判，并完成项目答辩。",
+  "npc": "elder-xuan",
+  "hotspots": [
+    { "id": "council-table", "label": "公审证据台", "kind": "evidence", "x": 50, "y": 52, "evidence": "所有已收集证据将在这里按时间顺序展示。" },
+    { "id": "elder-seat", "label": "玄衡长老", "kind": "npc", "x": 50, "y": 27, "evidence": "长老要求你解释模型在哪些情况下仍会犯错。" },
+    { "id": "sect-record", "label": "宗门旧档", "kind": "clue", "x": 22, "y": 46, "evidence": "相似异常曾在三年前出现，但当时只看了准确率。" },
+    { "id": "accused-bench", "label": "涉事人席位", "kind": "npc", "x": 79, "y": 49, "evidence": "不同人物会根据你此前的关系和选择作出不同回应。" }
+  ],
+  "dailyTasks": [
+    { "id": "d5-metric", "title": "选择公审指标", "detail": "解释漏掉可疑交易与误伤正常交易的代价。", "reward": 20 },
+    { "id": "d5-errors", "title": "完成错误分析", "detail": "检查混淆矩阵并挑选代表性错误。", "reward": 24 }
+  ],
+  "tavernQuest": { "id": "d5-tavern", "title": "最后一位证人", "detail": "决定是否让掌柜公开未入账的交易。", "reward": 16 },
+  "codeMilestone": "evaluate-and-explain",
+  "decision": {
+    "prompt": "你将在公审中提交什么结论？",
+    "choices": [
+      { "id": "inside-job", "label": "宗门内应操纵账目", "effect": "需要完整审计链，触发权谋结局。" },
+      { "id": "rival-frame", "label": "敌对帮派栽赃", "effect": "需要地下样本，触发帮派冲突结局。" },
+      { "id": "system-failure", "label": "制度漏洞被双方利用", "effect": "需要错误分析，触发改革结局。" }
+    ]
+  }
+}

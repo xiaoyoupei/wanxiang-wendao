@@ -1,0 +1,30 @@
+{
+  "id": "day-02",
+  "day": 2,
+  "title": "仓库异常入库",
+  "scene": "workshop",
+  "focus": "Pandas、缺失值与异常值",
+  "opening": "外门仓库被临时封锁。七只货箱的重量与账面不符，一名值守弟子失踪，执事闻秋要求你在日落前给出可复核的清洗规则。",
+  "objective": "处理缺失金额和离群交易，并保留清洗前后的审计痕迹。",
+  "npc": "wen-qiu",
+  "hotspots": [
+    { "id": "sealed-crate", "label": "封条破损的货箱", "kind": "evidence", "x": 22, "y": 58, "evidence": "货箱编号与账目一致，但重量高出同类货箱四倍。" },
+    { "id": "scale", "label": "称重灵阵", "kind": "clue", "x": 54, "y": 47, "evidence": "灵阵记录在午时短暂中断，形成两条缺失值。" },
+    { "id": "guard-log", "label": "值守记录", "kind": "evidence", "x": 78, "y": 52, "evidence": "失踪弟子最后一次签名发生在异常交易之后。" },
+    { "id": "wen-qiu", "label": "执事闻秋", "kind": "npc", "x": 67, "y": 68, "evidence": "闻秋要求所有清洗规则都能被另一名弟子重新执行。" }
+  ],
+  "dailyTasks": [
+    { "id": "d2-missing", "title": "标记缺失值", "detail": "区分删除、填充和保留缺失标记。", "reward": 14 },
+    { "id": "d2-outlier", "title": "识别异常金额", "detail": "使用分位数或业务阈值定位异常。", "reward": 20 }
+  ],
+  "tavernQuest": { "id": "d2-tavern", "title": "失踪弟子的酒钱", "detail": "核对酒馆流水与仓库值守时间。", "reward": 12 },
+  "codeMilestone": "clean-missing-outliers",
+  "decision": {
+    "prompt": "异常记录应如何处理？",
+    "choices": [
+      { "id": "quarantine", "label": "隔离待审", "effect": "保留审计链，闻秋关系 +1。" },
+      { "id": "remove", "label": "直接删除", "effect": "处理更快，但公审时需要解释证据损失。" },
+      { "id": "impute", "label": "按中位数填充", "effect": "模型可继续训练，但必须增加缺失标记特征。" }
+    ]
+  }
+}

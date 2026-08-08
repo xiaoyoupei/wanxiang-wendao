@@ -1,0 +1,30 @@
+{
+  "id": "day-03",
+  "day": 3,
+  "title": "互相矛盾的证词",
+  "scene": "tavern",
+  "focus": "可视化、分布与相关性",
+  "opening": "新弟子顾青禾与敌对帮派使者陆惊尘分别递交证词。两人都声称自己没有接触过异常货箱，但灵石流水显示，他们的交易时间高度重合。",
+  "objective": "用分组统计和图表验证证词，不把相关性误当成因果关系。",
+  "npc": "gu-qinghe",
+  "hotspots": [
+    { "id": "witness-seat", "label": "新弟子的座位", "kind": "npc", "x": 31, "y": 61, "evidence": "顾青禾记得有人穿着外门制服从后门离开。" },
+    { "id": "envoy-table", "label": "使者的茶桌", "kind": "npc", "x": 72, "y": 58, "evidence": "陆惊尘的茶钱由一枚来源不明的宗门令牌支付。" },
+    { "id": "timeline", "label": "交易时序卷轴", "kind": "evidence", "x": 49, "y": 43, "evidence": "异常交易集中在两个短时间窗口，不能仅凭同一时段认定同谋。" },
+    { "id": "window", "label": "二楼窗棂", "kind": "clue", "x": 88, "y": 31, "evidence": "窗外可直接看到仓库侧门，证人可能只是看见了搬运过程。" }
+  ],
+  "dailyTasks": [
+    { "id": "d3-group", "title": "按来源分组", "detail": "比较不同来源交易的均值和异常率。", "reward": 16 },
+    { "id": "d3-chart", "title": "选择正确图表", "detail": "使用柱状图或箱线图表达差异。", "reward": 18 }
+  ],
+  "tavernQuest": { "id": "d3-tavern", "title": "谁看见了侧门", "detail": "结合视线和时间线核对证词。", "reward": 12 },
+  "codeMilestone": "visualize-and-compare",
+  "decision": {
+    "prompt": "你会如何记录两人的嫌疑？",
+    "choices": [
+      { "id": "accuse-envoy", "label": "重点调查陆惊尘", "effect": "敌对帮派关系 -1，获得地下交易样本。" },
+      { "id": "protect-novice", "label": "保护顾青禾", "effect": "顾青禾关系 +1，但宗门要求补充证据。" },
+      { "id": "no-causal-claim", "label": "暂不做因果判断", "effect": "长老关系 +1，解锁因果与相关提示。" }
+    ]
+  }
+}

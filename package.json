@@ -1,0 +1,39 @@
+{
+  "name": "wanxiang-wendao-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "description": "万象问道客户端与服务端工作区",
+  "scripts": {
+    "check:node": "node scripts/check-node-version.cjs",
+    "check:public": "node scripts/check-public-config.cjs",
+    "predev": "npm run check:node",
+    "predev:client": "npm run check:node",
+    "predev:server": "npm run check:node",
+    "predev:online": "npm run check:node",
+    "prebuild": "npm run check:node",
+    "pretypecheck": "npm run check:node",
+    "prerelease": "npm run check:node",
+    "install:all": "npm install --prefix client && npm install --prefix server",
+    "dev": "npm run dev --prefix client",
+    "dev:client": "npm run dev --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "dev:online": "concurrently -k \"npm:dev:server\" \"npm:dev:client\"",
+    "build": "npm run build:client && npm run build:server",
+    "build:client": "npm run build --prefix client",
+    "build:server": "npm run build --prefix server",
+    "typecheck": "npm run typecheck --prefix client && npm run typecheck --prefix server",
+    "test": "vitest run",
+    "start:server": "npm run start --prefix server",
+    "release:win": "npm run build && npm run dist:win --prefix client",
+    "release:portable": "npm run build && npm run dist:portable --prefix client",
+    "release:bundle": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-release.ps1 -Version 1.0.0",
+    "release": "npm run release:win && npm run release:bundle"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "vitest": "^3.2.4"
+  }
+}
