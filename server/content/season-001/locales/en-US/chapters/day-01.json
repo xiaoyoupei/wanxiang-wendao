@@ -1,0 +1,30 @@
+{
+  "id": "day-01",
+  "day": 1,
+  "title": "The Tavern's Missing Ledger",
+  "scene": "tavern",
+  "focus": "CSV, field semantics, and duplicate data",
+  "opening": "Near midnight, the spirit lamps in the Returning Crane Tavern flicker. Innkeeper Su Yan pushes half a ledger toward you: three batches of azure-veined herbs received tonight show different quantities in the paper ledger and spirit-stone records.",
+  "objective": "Investigate the tavern ledger, identify duplicate transactions, and explain why deleting every duplicated row would be unsafe.",
+  "npc": "su-yan",
+  "hotspots": [
+    { "id": "paper-ledger", "label": "Incomplete Ledger", "kind": "evidence", "x": 23, "y": 54, "evidence": "T-104 appears twice in the paper ledger, but the timestamps differ by three minutes." },
+    { "id": "wine-counter", "label": "Hidden Wine-Cabinet Compartment", "kind": "clue", "x": 68, "y": 42, "evidence": "A warehouse receipt lies inside; its signature ink is still wet." },
+    { "id": "back-door", "label": "Back-door Footprints", "kind": "clue", "x": 84, "y": 59, "evidence": "The prints carry silver sand used in the warehouse, but their size does not match the innkeeper." },
+    { "id": "su-yan", "label": "Innkeeper Su Yan", "kind": "npc", "x": 47, "y": 49, "evidence": "Su Yan admits deleting one ledger row but insists it was only a transcription mistake." }
+  ],
+  "dailyTasks": [
+    { "id": "d1-read-fields", "title": "Interpret Ledger Fields", "detail": "Explain transaction_id, amount, and label.", "reward": 12 },
+    { "id": "d1-find-duplicates", "title": "Find Duplicate Records", "detail": "Use duplicated to inspect transaction IDs.", "reward": 18 }
+  ],
+  "tavernQuest": { "id": "d1-tavern", "title": "A Guest's Three Statements", "detail": "Determine which statement conflicts with the transaction timeline.", "reward": 10 },
+  "codeMilestone": "load-and-deduplicate",
+  "decision": {
+    "prompt": "Whose explanation will you trust first?",
+    "choices": [
+      { "id": "trust-keeper", "label": "Trust the Innkeeper for Now", "effect": "Su Yan relationship +1; receive the ledger field notes." },
+      { "id": "trust-novice", "label": "Question the New Disciple", "effect": "Gu Qinghe relationship +1; receive the warehouse receipt time." },
+      { "id": "hold-judgment", "label": "Trust Only the Evidence", "effect": "Sect reputation +1; no personal relationship changes." }
+    ]
+  }
+}

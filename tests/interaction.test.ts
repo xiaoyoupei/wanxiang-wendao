@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { nextFirstLoopPhase, normalizeHintLevel } from '../client/src/firstLoop'
 import { buildFirstLoopCard, normalizeLearningEvent } from '../server/src/interaction'
 import { chapterChecklist } from '../server/src/progression'
+import { localeFrom, translateValue } from '../server/src/i18n'
+import { loadSeason } from '../server/src/content'
 
 describe('first learning loop', () => {
   it('enforces concept and local-test gates between phases', () => {
@@ -54,5 +56,21 @@ describe('chapter completion', () => {
     expect(checklist.feynmanPassed).toBe(false)
     expect(checklist.codeReviewPassed).toBe(false)
     expect(checklist.ready).toBe(true)
+  })
+})
+
+describe('bilingual contracts', () => {
+  it('negotiates English without changing stable identifiers', () => {
+    expect(localeFrom('en-US,en;q=0.9')).toBe('en-US')
+    expect(localeFrom('zh-CN,zh;q=0.9')).toBe('zh-CN')
+    expect(translateValue({ id: 'daily-investigate', title: '灵识巡查' }, 'en-US')).toEqual({ id: 'daily-investigate', title: 'Spirit investigation' })
+  })
+
+  it('loads parallel season content with identical progress keys', async () => {
+    const [chinese, english] = await Promise.all([loadSeason('zh-CN'), loadSeason('en-US')])
+    expect(english.title).toBe('Ledger Shadows')
+    expect(english.projectId).toBe(chinese.projectId)
+    expect(english.chapters.map((chapter) => chapter.id)).toEqual(chinese.chapters.map((chapter) => chapter.id))
+    expect(english.chapters.map((chapter) => chapter.codeMilestone)).toEqual(chinese.chapters.map((chapter) => chapter.codeMilestone))
   })
 })

@@ -1,56 +1,58 @@
-# 万象问道 1.0.0
+# Wanxiang Wendao 1.0.0
 
-万象问道是一款面向在职开发者的 Windows AI 修炼游戏。项目采用客户端、服务端分离结构：Electron/React 客户端负责交互世界和本机 Python 练习，Fastify/Socket.IO 服务端负责账号、剧情、学习进度、奖励和多人状态，MySQL 持久化权威数据。
+[English](README.md) | [简体中文](README.zh-CN.md)
 
-## 目录结构
+Wanxiang Wendao is a Windows AI learning game for working developers. It uses a client/server architecture: the Electron and React client provides the interactive world and local Python exercises, while the Fastify and Socket.IO server owns accounts, story progression, learning records, rewards, and multiplayer state. MySQL stores authoritative data.
+
+## Repository layout
 
 ```text
 wanxiang-wendao/
-├─ client/                 Electron + React + Phaser 客户端
-│  ├─ electron/            Electron 主进程与安全桥接
-│  ├─ src/                 React 界面及游戏逻辑
-│  └─ assets/              客户端运行时图片与应用图标
-├─ server/                 Fastify + Socket.IO 服务端
-│  ├─ src/                 API、数据库、执行器和模型适配
-│  ├─ content/             剧情、数据集及 Python 依赖
-│  └─ migrations/          MySQL 增量迁移
-├─ docs/                   架构、部署和版本文档
-├─ scripts/                发布脚本
-├─ local-data/             本机练习项目，不参与构建和提交
-├─ compose.yaml            服务端、MySQL 与执行器编排
-└─ release/                本机构建产物，不提交到源码仓库
+├─ client/                 Electron + React + Phaser client
+│  ├─ electron/            Electron main process and secure bridge
+│  ├─ src/                 React UI and game logic
+│  └─ assets/              Runtime artwork and application icons
+├─ server/                 Fastify + Socket.IO server
+│  ├─ src/                 API, database, executor, and model adapters
+│  ├─ content/             Story content, datasets, and Python requirements
+│  └─ migrations/          Incremental MySQL migrations
+├─ docs/                   Architecture, deployment, and release documents
+├─ scripts/                Release scripts
+├─ local-data/             Local exercises; excluded from builds and Git
+├─ compose.yaml            Server, MySQL, and executor orchestration
+└─ release/                Local build output; excluded from Git
 ```
 
-客户端详见 [client/README.md](client/README.md)，服务端详见 [server/README.md](server/README.md)，接口边界见 [docs/architecture.md](docs/architecture.md)，部署步骤见 [docs/deployment-windows.md](docs/deployment-windows.md)。
+See the [client guide](client/README.md), [server guide](server/README.md), [architecture](docs/architecture.md), and [Windows deployment guide](docs/deployment-windows.md).
 
-## 环境要求
+## Requirements
 
-- Node.js 20 或更高版本，本机通过 nvm 管理
-- Python 3，本机练习推荐使用 Conda 环境
-- MySQL 8，在线服务端使用
-- Docker Desktop，论剑、周赛与项目隐藏复验使用
+- Node.js 20 or later, managed locally with NVM
+- Python 3; a Conda environment is recommended for local exercises
+- MySQL 8 for the online server
+- Docker Desktop for duels, weekly challenges, and hidden project verification
 
-本项目没有 Maven 模块；若后续加入 Java 服务，本机 Maven 位于 `E:\env\maven\apache-maven-3.5.2\apache-maven-3.5.2`。
+The project currently has no Maven module.
 
-## 后端一键启动
+## One-command backend
 
-后端默认通过 Docker 启动 MySQL、Fastify 服务端和 Python 复验镜像。首次运行：
+Docker Compose starts MySQL, the Fastify server, and the Python verification image. On first run:
 
 ```powershell
 Copy-Item .env.example .env
-# 编辑 .env，至少更换两个 MySQL 密码和 JWT_SECRET
+# Edit .env and replace both MySQL passwords and JWT_SECRET
 docker compose up --build -d
 docker compose ps
 ```
 
-服务健康检查地址为 `http://127.0.0.1:3000/api/health`。对外监听地址和端口由 `.env` 中的 `SERVER_BIND_ADDRESS`、`SERVER_HOST`、`SERVER_PORT` 控制。客户端连接其他主机时填写 `http://<server-host>:<server-port>`。
+The default health endpoint is `http://127.0.0.1:3000/api/health`. `SERVER_BIND_ADDRESS`, `SERVER_HOST`, and `SERVER_PORT` in `.env` control the listening address and published port. Use `http://<server-host>:<server-port>` when the client connects to another host.
 
-模型服务为可选项。使用 OpenAI 兼容接口时，在未提交的 `.env` 中设置 `LLM_BASE_URL`、`LLM_API_KEY` 和 `LLM_MODEL`；不配置时剧情与提示使用内置兜底，模型评审会明确提示尚未配置。也可使用兼容变量 `OPENAI_BASE_URL`、`OPENAI_API_KEY`。
+The model service is optional. For an OpenAI-compatible endpoint, set `LLM_BASE_URL`, `LLM_API_KEY`, and `LLM_MODEL` in the untracked `.env`. Story dialogue and hints use built-in fallbacks when no model is configured, while model reviews report that configuration is missing. `OPENAI_BASE_URL` and `OPENAI_API_KEY` are accepted as compatibility aliases.
 
-## 客户端安装
+## Install the client
 
 ```powershell
-# 本项目锁定 Node.js 22.22.2；新终端先切换 nvm 版本
+# The project is pinned to Node.js 22.22.2; select it in each new terminal
 nvm use 22.22.2
 node --version
 
@@ -58,50 +60,50 @@ npm install
 npm run install:all
 ```
 
-根目录只安装工作区编排依赖，客户端和服务端依赖分别安装在各自目录。
+The root package contains workspace orchestration dependencies only. Client and server dependencies are installed in their respective directories.
 
-## 开发与联调
+## Development
 
 ```powershell
-# 每次打开新终端，若 node --version 不是 v20+，先执行：
+# In a new terminal, select Node.js when node --version is older than v20:
 nvm use 22.22.2
 
-# 只启动 MySQL 并准备复验镜像，服务端在本机开发
+# Start MySQL and prepare the verification image for local server development
 docker compose up --build -d mysql executor-image
 
-# Electron 客户端
+# Electron client
 npm run dev:client
 
-# Fastify 服务端
+# Fastify server
 npm run dev:server
 
-# 同时启动客户端和服务端
+# Start client and server together
 npm run dev:online
 ```
 
-所有运行配置统一放在根目录 `.env`。本机运行服务端时默认通过 `MYSQL_HOST`、`MYSQL_PORT` 等变量连接数据库；如需使用完整连接串，可设置 `DATABASE_URL` 覆盖这些字段。
+All runtime configuration belongs in the root `.env`. A locally running server uses `MYSQL_HOST`, `MYSQL_PORT`, and related variables by default. Set `DATABASE_URL` to override them with a complete connection string.
 
-## 构建与发布
+## Build and release
 
 ```powershell
-# 检查并构建客户端、服务端
+# Check and build the client and server
 npm run build
 
-# 生成安装包、便携包、服务端包和校验文件
+# Create the installer, portable package, server bundle, and checksums
 npm run release
 ```
 
-发布版本固定为 `1.0.0`，本机构建文件位于被 Git 忽略的 `release/`，应作为 GitHub Release 附件单独上传。发布详情见 [docs/release-1.0.0.md](docs/release-1.0.0.md)。Windows 安装包当前未签名，首次启动可能出现 SmartScreen 提示。
+Release output is written to the Git-ignored `release/` directory and should be uploaded separately as GitHub Release assets. See [release 1.0.0](docs/release-1.0.0.md) for details. The Windows installer is currently unsigned, so SmartScreen may appear on first launch.
 
-发布源码前运行：
+Before publishing source code, run:
 
 ```powershell
 npm run check:public
 git status --short --ignored
 ```
 
-`check:public` 会扫描即将公开的文件，阻止常见密钥、私钥和 RFC 1918 内网地址进入仓库。
+`check:public` scans files about to be published and rejects common secrets, private keys, and RFC 1918 private network addresses.
 
-## 安全边界
+## Security boundaries
 
-普通学习代码在客户端临时目录中运行并设置超时，但不构成操作系统级沙箱。论剑、周赛、奖励任务和项目里程碑必须走服务端 Docker 受控执行，不能信任客户端自行上报的通过结果。真实数据库密码、JWT 密钥、模型密钥和部署地址只能保存在未提交的 `.env` 中；公开仓库只保留 `.env.example` 占位配置。
+Ordinary learning code runs in a temporary client directory with a timeout, but this is not an operating-system sandbox. Duels, weekly challenges, reward-bearing tasks, and project milestones must use server-controlled Docker execution; client-reported pass results are not trusted. Real database passwords, JWT secrets, model keys, and deployment addresses must remain in the untracked `.env`. The public repository contains placeholders in `.env.example` only.

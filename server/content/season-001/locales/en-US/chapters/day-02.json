@@ -1,0 +1,30 @@
+{
+  "id": "day-02",
+  "day": 2,
+  "title": "Anomalous Warehouse Intake",
+  "scene": "workshop",
+  "focus": "Pandas, missing values, and outliers",
+  "opening": "The Outer Court warehouse is sealed. Seven crates do not match their recorded weights, a guard disciple is missing, and Steward Wen Qiu demands a reproducible cleaning rule before sunset.",
+  "objective": "Handle missing amounts and outlier transactions while preserving an audit trail of the data before and after cleaning.",
+  "npc": "wen-qiu",
+  "hotspots": [
+    { "id": "sealed-crate", "label": "Crate with a Broken Seal", "kind": "evidence", "x": 22, "y": 58, "evidence": "The crate ID matches the ledger, but its weight is four times higher than comparable crates." },
+    { "id": "scale", "label": "Spirit Weighing Array", "kind": "clue", "x": 54, "y": 47, "evidence": "The array briefly stopped at noon, leaving two missing values." },
+    { "id": "guard-log", "label": "Guard Log", "kind": "evidence", "x": 78, "y": 52, "evidence": "The missing disciple's final signature appears after the anomalous transaction." },
+    { "id": "wen-qiu", "label": "Steward Wen Qiu", "kind": "npc", "x": 67, "y": 68, "evidence": "Wen Qiu requires every cleaning rule to be reproducible by another disciple." }
+  ],
+  "dailyTasks": [
+    { "id": "d2-missing", "title": "Mark Missing Values", "detail": "Distinguish deletion, imputation, and retaining a missing-value marker.", "reward": 14 },
+    { "id": "d2-outlier", "title": "Identify Anomalous Amounts", "detail": "Use quantiles or business thresholds to locate outliers.", "reward": 20 }
+  ],
+  "tavernQuest": { "id": "d2-tavern", "title": "The Missing Disciple's Tavern Bill", "detail": "Compare tavern transactions with warehouse guard times.", "reward": 12 },
+  "codeMilestone": "clean-missing-outliers",
+  "decision": {
+    "prompt": "How should anomalous records be handled?",
+    "choices": [
+      { "id": "quarantine", "label": "Quarantine for Review", "effect": "Preserve the audit trail; Wen Qiu relationship +1." },
+      { "id": "remove", "label": "Delete Immediately", "effect": "Faster processing, but evidence loss must be explained at the hearing." },
+      { "id": "impute", "label": "Impute with the Median", "effect": "Training can continue, but a missing-value feature must be added." }
+    ]
+  }
+}

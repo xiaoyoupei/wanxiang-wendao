@@ -11,6 +11,7 @@ import weeklyArt from '../../assets/images/周赛秘境-交互版.png'
 import plazaArt from '../../assets/images/外门广场-交互版.png'
 import playerIdleArt from '../../assets/images/characters/player-idle.png'
 import { CHARACTER_TEXTURES, characterTexture } from './characters'
+import { currentLocale, uiText } from '../i18n'
 
 export type WorldPlayer = { id: string; name: string; realm: string; x: number; y: number; sceneId?: SceneId }
 export type SceneId = 'plaza' | 'tavern' | 'warehouse' | 'workshop' | 'library' | 'council' | 'duel' | 'weekly'
@@ -32,7 +33,7 @@ type SceneDefinition = {
   navigation: NavigationDefinition
 }
 
-export const WORLD_SCENES: Record<SceneId, Pick<SceneDefinition, 'id' | 'title' | 'subtitle' | 'shared' | 'spawn' | 'exits' | 'points'>> = {
+const WORLD_SCENES_ZH: Record<SceneId, Pick<SceneDefinition, 'id' | 'title' | 'subtitle' | 'shared' | 'spawn' | 'exits' | 'points'>> = {
   plaza: {
     id: 'plaza', title: '外门广场', subtitle: '共享世界 · 宗门交通枢纽', shared: true, spawn: { x: 800, y: 760 },
     exits: [{ id: 'transit-nexus', label: '万象传送阵', x: 800, y: 515, targetScene: 'plaza', spawn: { x: 800, y: 760 } }],
@@ -118,6 +119,14 @@ export const WORLD_SCENES: Record<SceneId, Pick<SceneDefinition, 'id' | 'title' 
   },
 }
 
+export const WORLD_SCENES = Object.fromEntries(Object.entries(WORLD_SCENES_ZH).map(([id, scene]) => [id, {
+  ...scene,
+  title: uiText(scene.title),
+  subtitle: uiText(scene.subtitle),
+  exits: scene.exits.map((exit) => ({ ...exit, label: uiText(exit.label) })),
+  points: scene.points.map((point) => ({ ...point, label: uiText(point.label), description: uiText(point.description) })),
+}])) as Record<SceneId, Pick<SceneDefinition, 'id' | 'title' | 'subtitle' | 'shared' | 'spawn' | 'exits' | 'points'>>
+
 const SCENE_NAVIGATION: Record<SceneId, NavigationDefinition> = {
   plaza: { polygon: [[145, 810], [185, 625], [360, 500], [520, 430], [1080, 430], [1290, 520], [1450, 700], [1490, 810]], obstacles: [] },
   tavern: { polygon: [[70, 810], [90, 560], [330, 465], [1420, 465], [1530, 560], [1530, 810]], obstacles: [{ x: 1160, y: 430, width: 380, height: 150 }, { x: 40, y: 390, width: 520, height: 135 }] },
@@ -177,10 +186,10 @@ export function GameWorld({ serverUrl, token, activeScene, paused = false, onSoc
     const host = document.createElement('div')
     host.className = 'phaser-host'
     root.current.replaceChildren(host)
-    const socket = io(serverUrl, { auth: { token }, transports: ['websocket'] })
+    const socket = io(serverUrl, { auth: { token, locale: currentLocale() }, transports: ['websocket'] })
     onSocketRef.current(socket)
     socket.on('connect_error', (error) => {
-      if (/auth|token|jwt|unauthor/i.test(error.message)) onError?.('登录会话已失效，请退出后重新登录。')
+      if (/auth|token|jwt|unauthor/i.test(error.message)) onError?.(uiText('登录会话已失效，请退出后重新登录。'))
     })
 
     class WorldScene extends Phaser.Scene {
@@ -214,7 +223,7 @@ export function GameWorld({ serverUrl, token, activeScene, paused = false, onSoc
         CHARACTER_TEXTURES.forEach(([texture, art]) => this.load.image(texture, art))
       }
       create() {
-        this.player = this.makeCultivator(800, 760, '我', 0xe7c66f, true).setDepth(80)
+        this.player = this.makeCultivator(800, 760, uiText('我'), 0xe7c66f, true).setDepth(80)
         this.renderScene(this.currentSceneId)
         controller.current = { switchScene: (scene) => this.renderScene(scene), setPaused: (value) => { this.isPaused = value } }
         this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
@@ -302,7 +311,7 @@ export function GameWorld({ serverUrl, token, activeScene, paused = false, onSoc
         const accent = point.kind === 'evidence' ? 0xe7c66f : 0x63ddca
         const glint = this.add.circle(0, 0, 5, accent, .72)
         const plate = this.add.rectangle(0, 0, 18, 24, 0x07161d, .82).setStrokeStyle(1, accent, .55)
-        const rune = this.add.text(0, 0, point.kind === 'evidence' ? '证' : '阵', { fontFamily: 'STKaiti, KaiTi, serif', fontSize: '13px', color: point.kind === 'evidence' ? '#f0d17b' : '#7ce4d3' }).setOrigin(.5)
+        const rune = this.add.text(0, 0, point.kind === 'evidence' ? uiText('证') : uiText('阵'), { fontFamily: 'STKaiti, KaiTi, serif', fontSize: '13px', color: point.kind === 'evidence' ? '#f0d17b' : '#7ce4d3' }).setOrigin(.5)
         const label = this.add.text(0, 36, point.label, { fontFamily: 'Microsoft YaHei', fontSize: '12px', fontStyle: 'bold', color: point.kind === 'evidence' ? '#ffe7a3' : '#9ff4e5', backgroundColor: '#051018eb', stroke: '#02070a', strokeThickness: 3, padding: { x: 8, y: 4 } }).setOrigin(.5).setAlpha(.78)
         const container = this.add.container(point.x, point.y, [glint, plate, rune, label]).setDepth(24 + point.y / 10)
         container.setInteractive(new Phaser.Geom.Rectangle(-72, -66, 144, 132), Phaser.Geom.Rectangle.Contains, true).on('pointerdown', (pointer: Phaser.Input.Pointer) => { pointer.event?.stopPropagation?.(); this.activateZone(point.id) })
@@ -547,8 +556,8 @@ export function GameWorld({ serverUrl, token, activeScene, paused = false, onSoc
     try {
       game = new Phaser.Game({ type: Phaser.CANVAS, parent: host, width: 1600, height: 900, backgroundColor: '#041018', scene: WorldScene, input: { keyboard: false }, render: { antialias: true, roundPixels: true }, scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH } })
     } catch {
-      host.textContent = '场景引擎启动失败，请退出登录后重新进入。'
-      onError?.('场景引擎启动失败，请退出后重新进入。')
+      host.textContent = uiText('场景引擎启动失败，请退出登录后重新进入。')
+      onError?.(uiText('场景引擎启动失败，请退出后重新进入。'))
       return () => socket.disconnect()
     }
     return () => { controller.current = null; socket.disconnect(); game.destroy(true); host.remove() }

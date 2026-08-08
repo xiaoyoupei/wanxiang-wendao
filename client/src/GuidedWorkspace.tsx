@@ -4,6 +4,7 @@ import type * as Monaco from 'monaco-editor'
 import { AlertTriangle, BookOpen, Bot, Check, ChevronDown, ChevronRight, CircleAlert, Code2, Database, FileCheck2, FileCode2, Focus, FolderCog, History, MessageSquareText, Play, RefreshCw, Save, Send, ShieldCheck, Sparkles, Terminal, Trash2, X } from 'lucide-react'
 import { PythonLanguageBridge } from './pythonLanguage'
 import { consumeModelStream } from './modelStream'
+import { apiFetch as fetch } from './i18n'
 
 type Milestone = { key: string; chapter: number; title: string; contract: string; testName: string; expected: string; hints: string[] }
 type MilestoneProgress = { milestone_key: string; local_runs: number; server_attempts: number; server_passed: boolean; last_output?: string }

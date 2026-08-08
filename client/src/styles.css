@@ -1611,3 +1611,36 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--vermilion);
   .chat-panel,
   .mini-map-objective { animation: none; }
 }
+
+.locale-switch {
+  position: fixed;
+  z-index: 1000;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(42px, 1fr));
+  height: 30px;
+  border: 1px solid rgba(232, 200, 118, .36);
+  background: rgba(3, 11, 18, .92);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+  backdrop-filter: blur(8px);
+}
+
+.locale-switch button {
+  border: 0;
+  padding: 0 9px;
+  color: #91aaa4;
+  background: transparent;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.locale-switch button.active {
+  color: #07151a;
+  background: #5eead4;
+}
+
+@media (max-width: 600px) {
+  .locale-switch { top: auto; right: 10px; bottom: 10px; }
+}

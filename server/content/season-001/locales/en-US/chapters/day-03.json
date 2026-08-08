@@ -1,0 +1,30 @@
+{
+  "id": "day-03",
+  "day": 3,
+  "title": "Contradictory Testimony",
+  "scene": "tavern",
+  "focus": "Visualization, distributions, and correlation",
+  "opening": "New disciple Gu Qinghe and rival envoy Lu Jingchen submit separate statements. Both deny touching the anomalous crates, but the spirit-stone ledger shows their transaction times overlap closely.",
+  "objective": "Use grouped statistics and charts to verify testimony without confusing correlation for causation.",
+  "npc": "gu-qinghe",
+  "hotspots": [
+    { "id": "witness-seat", "label": "New Disciple's Seat", "kind": "npc", "x": 31, "y": 61, "evidence": "Gu Qinghe remembers someone in an Outer Court uniform leaving through the back door." },
+    { "id": "envoy-table", "label": "Envoy's Tea Table", "kind": "npc", "x": 72, "y": 58, "evidence": "Lu Jingchen's tea was paid for with a sect token of unknown origin." },
+    { "id": "timeline", "label": "Transaction Timeline Scroll", "kind": "evidence", "x": 49, "y": 43, "evidence": "Anomalous transactions cluster in two short windows; sharing a time window alone does not prove collusion." },
+    { "id": "window", "label": "Second-floor Window", "kind": "clue", "x": 88, "y": 31, "evidence": "The warehouse side door is visible from the window; the witness may only have seen crates being moved." }
+  ],
+  "dailyTasks": [
+    { "id": "d3-group", "title": "Group by Source", "detail": "Compare mean amounts and anomaly rates across sources.", "reward": 16 },
+    { "id": "d3-chart", "title": "Choose the Right Chart", "detail": "Use a bar chart or box plot to show differences.", "reward": 18 }
+  ],
+  "tavernQuest": { "id": "d3-tavern", "title": "Who Saw the Side Door?", "detail": "Check testimony against sightlines and the timeline.", "reward": 12 },
+  "codeMilestone": "visualize-and-compare",
+  "decision": {
+    "prompt": "How will you record their suspicion?",
+    "choices": [
+      { "id": "accuse-envoy", "label": "Focus on Lu Jingchen", "effect": "Rival faction relationship -1; receive underground transaction samples." },
+      { "id": "protect-novice", "label": "Protect Gu Qinghe", "effect": "Gu Qinghe relationship +1; the sect requests more evidence." },
+      { "id": "no-causal-claim", "label": "Make No Causal Claim Yet", "effect": "Elder relationship +1; unlock correlation and causation guidance." }
+    ]
+  }
+}

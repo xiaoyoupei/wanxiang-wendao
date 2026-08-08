@@ -1,30 +1,32 @@
-# 万象问道服务端
+# Wanxiang Wendao Server
 
-服务端是共享世界的权威层，负责账号、玩家资料、在线状态、聊天、剧情、学习进度、项目运行记录、论剑和周赛。
+[English](README.md) | [简体中文](README.zh-CN.md)
 
-## 目录
+The server is the authoritative layer for the shared world. It owns accounts, player profiles, presence, chat, story progression, learning records, project runs, duels, and weekly challenges.
 
-- `src/index.ts`：Fastify API、Socket.IO 世界同步和认证入口
-- `src/database.ts`：MySQL 持久化边界
-- `src/content.ts`：剧情和版本化数据集加载
-- `src/executor.ts`：受控 Python/Docker 执行
-- `src/llm.ts`：OpenAI 兼容 NPC 演出和导师提示
-- `content/season-001/`：第一季剧情、数据集和 Python 依赖
-- `migrations/`：需要管理员执行的增量表结构
+## Layout
 
-## 开发与运行
+- `src/index.ts`: Fastify API, Socket.IO world synchronization, and authentication
+- `src/database.ts`: MySQL persistence boundary
+- `src/content.ts`: story and versioned dataset loading
+- `src/executor.ts`: controlled Python and Docker execution
+- `src/llm.ts`: OpenAI-compatible NPC and tutor integration
+- `content/season-001/`: season one story, dataset, and Python requirements
+- `migrations/`: incremental schema changes executed by an administrator
 
-从项目根目录运行：
+## Development and operation
+
+Run from the repository root:
 
 ```powershell
 Copy-Item .env.example .env
-# 编辑根目录 .env
+# Edit the root .env
 npm run dev:server
 npm run build:server
 npm run start:server
 ```
 
-独立部署服务端包时：
+For a standalone server bundle:
 
 ```powershell
 npm ci --omit=dev
@@ -32,11 +34,11 @@ Copy-Item .env.example .env
 npm start
 ```
 
-服务监听地址和端口由根目录 `.env` 中的 `SERVER_HOST`、`SERVER_PORT` 配置。客户端连接远程服务时填写 `http://<server-host>:<server-port>`。
+`SERVER_HOST` and `SERVER_PORT` in the root `.env` configure the listening address and port. Use `http://<server-host>:<server-port>` when connecting a client to a remote server.
 
-## 数据库初始化
+## Database initialization
 
-使用管理员账号按顺序执行：
+Run with an administrator account in this order:
 
 1. `schema.sql`
 2. `migrations/002_project_learning.sql`
@@ -45,14 +47,14 @@ npm start
 5. `migrations/005_authoritative_progression.sql`
 6. `migrations/006_learning_interaction.sql`
 
-运行账号只需要业务表读写权限。项目只使用根目录 `.env`；可通过 `MYSQL_HOST`、`MYSQL_PORT`、`MYSQL_DATABASE`、`MYSQL_USER`、`MYSQL_PASSWORD` 生成连接，也可用 `DATABASE_URL` 覆盖。真实密钥和部署地址不得进入发布包。
+The runtime account needs read/write access to application tables only. The project uses the root `.env`; connections can be built from `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_DATABASE`, `MYSQL_USER`, and `MYSQL_PASSWORD`, or overridden with `DATABASE_URL`. Never include real secrets or deployment addresses in a release bundle.
 
-## Docker 一键启动
+## One-command Docker startup
 
 ```powershell
 Copy-Item .env.example .env
-# 编辑 .env 后执行
+# Edit .env, then run
 docker compose up --build -d
 ```
 
-Compose 会创建 MySQL、执行全部初始化迁移、构建复验镜像并启动服务端。代码正确性的确定性边界仍由 Docker 隐藏复验负责；复验通过后，模型继续按任务契约审查实现逻辑，再进行费曼讲解语义评审。代码审查和讲解点评均通过 SSE 流式返回，模型不可用时不会自动判定通过。
+Compose creates MySQL, runs all initialization migrations, builds the verification image, and starts the server. Docker-based hidden verification remains the deterministic correctness boundary. After it passes, the model reviews the implementation against the task contract and then evaluates the Feynman explanation. Both reviews stream over SSE; an unavailable model never produces an automatic pass.

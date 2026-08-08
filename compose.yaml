@@ -20,7 +20,7 @@ services:
       - ./server/migrations/005_authoritative_progression.sql:/docker-entrypoint-initdb.d/005-authoritative-progression.sql:ro
       - ./server/migrations/006_learning_interaction.sql:/docker-entrypoint-initdb.d/006-learning-interaction.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u\"$$MYSQL_USER\" -p\"$$MYSQL_PASSWORD\" --silent"]
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u\"$$MYSQL_USER\" -p\"$$MYSQL_PASSWORD\" --silent"]
       interval: 5s
       timeout: 4s
       retries: 20
@@ -48,7 +48,7 @@ services:
       executor-image:
         condition: service_completed_successfully
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:' + process.env.SERVER_PORT + '/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      test: ["CMD", "node", "-e", "fetch('http://localhost:' + process.env.SERVER_PORT + '/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
       interval: 10s
       timeout: 4s
       retries: 10

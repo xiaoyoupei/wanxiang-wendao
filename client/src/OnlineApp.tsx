@@ -9,6 +9,7 @@ import { GameWorld, WORLD_SCENES, type SceneId, type SceneSnapshot, type WorldIn
 import { characterArt } from './game/characters'
 import { consumeModelStream } from './modelStream'
 import { nextFirstLoopPhase, normalizeHintLevel, type FirstLoopPhase } from './firstLoop'
+import { apiFetch as fetch } from './i18n'
 import loginArt from '../assets/images/登录页主视觉.png'
 import plazaArt from '../assets/images/外门广场-交互版.png'
 import trialArt from '../assets/images/测灵台.png'

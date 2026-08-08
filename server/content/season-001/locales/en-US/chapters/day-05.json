@@ -1,0 +1,30 @@
+{
+  "id": "day-05",
+  "day": 5,
+  "title": "The Sect Hearing",
+  "scene": "council",
+  "focus": "Evaluation metrics, error analysis, and Feynman explanation",
+  "opening": "The council bell sounds three times. Elder, steward, innkeeper, and rival envoy gather. You have one chance to use reproducible code, an evidence chain, and a clear explanation to show who manipulated the materials trade.",
+  "objective": "Choose risk-aligned metrics, analyze false positives and false negatives, and complete the project defense.",
+  "npc": "elder-xuan",
+  "hotspots": [
+    { "id": "council-table", "label": "Hearing Evidence Table", "kind": "evidence", "x": 50, "y": 52, "evidence": "All collected evidence will be displayed here in chronological order." },
+    { "id": "elder-seat", "label": "Elder Xuanheng", "kind": "npc", "x": 50, "y": 27, "evidence": "The elder requires you to explain when the model can still fail." },
+    { "id": "sect-record", "label": "Sect Archive", "kind": "clue", "x": 22, "y": 46, "evidence": "A similar anomaly occurred three years ago, but the review considered accuracy alone." },
+    { "id": "accused-bench", "label": "Respondents' Bench", "kind": "npc", "x": 79, "y": 49, "evidence": "Each person responds differently based on your earlier relationships and choices." }
+  ],
+  "dailyTasks": [
+    { "id": "d5-metric", "title": "Choose a Hearing Metric", "detail": "Explain the cost of missing suspicious transactions and flagging normal ones.", "reward": 20 },
+    { "id": "d5-errors", "title": "Complete Error Analysis", "detail": "Inspect the confusion matrix and select representative errors.", "reward": 24 }
+  ],
+  "tavernQuest": { "id": "d5-tavern", "title": "The Final Witness", "detail": "Decide whether the innkeeper should reveal unrecorded transactions.", "reward": 16 },
+  "codeMilestone": "evaluate-and-explain",
+  "decision": {
+    "prompt": "What conclusion will you submit at the hearing?",
+    "choices": [
+      { "id": "inside-job", "label": "A Sect Insider Manipulated the Ledger", "effect": "Requires a complete audit chain and triggers the political ending." },
+      { "id": "rival-frame", "label": "The Rival Faction Framed the Sect", "effect": "Requires underground samples and triggers the faction-conflict ending." },
+      { "id": "system-failure", "label": "Both Sides Exploited a Systemic Failure", "effect": "Requires error analysis and triggers the reform ending." }
+    ]
+  }
+}

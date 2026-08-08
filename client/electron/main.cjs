@@ -11,7 +11,11 @@ const { StreamMessageReader, StreamMessageWriter } = require('vscode-jsonrpc/nod
 
 app.setName('万象问道')
 
-const SECT_PORT = 3217
+const SECT_PORT = Number(process.env.WENDAO_SECT_PORT || 3217)
+const LOCAL_HOST = process.env.WENDAO_LOCAL_SERVER_HOST || 'localhost'
+const FALLBACK_HOST = process.env.WENDAO_FALLBACK_HOST || LOCAL_HOST
+const DEFAULT_SERVER_PORT = Number(process.env.WENDAO_DEFAULT_SERVER_PORT || 3000)
+const SECT_BIND_ADDRESS = process.env.WENDAO_SECT_BIND_ADDRESS || LOCAL_HOST
 let mainWindow
 let sectServer = null
 let sectProfile = null
@@ -238,7 +242,7 @@ function firstLanAddress() {
   for (const [, addresses] of ordered) for (const address of addresses || []) {
     if (address.family === 'IPv4' && !address.internal && !address.address.startsWith('169.254.')) return address.address
   }
-  return '127.0.0.1'
+  return FALLBACK_HOST
 }
 
 function leaderboardPath() {
@@ -605,7 +609,7 @@ ipcMain.handle('sect:start', async (_event, profile) => {
   })
   await new Promise((resolve, reject) => {
     sectServer.once('error', reject)
-    sectServer.listen(SECT_PORT, '0.0.0.0', resolve)
+    sectServer.listen(SECT_PORT, SECT_BIND_ADDRESS, resolve)
   })
   return { running: true, url: `http://${firstLanAddress()}:${SECT_PORT}` }
 })
@@ -629,7 +633,7 @@ ipcMain.handle('sect:leaderboard', async (_event, baseUrl) => {
 })
 
 ipcMain.handle('sect:submit', async (_event, baseUrl, record) => {
-  const target = baseUrl || (sectServer ? `http://127.0.0.1:${SECT_PORT}` : '')
+  const target = baseUrl || (sectServer ? `http://${LOCAL_HOST}:${SECT_PORT}` : '')
   if (!target) return { ok: false, error: '尚未连接宗门主机' }
   const response = await fetch(`${String(target).replace(/\/$/, '')}/api/score`, {
     method: 'POST',
@@ -639,7 +643,7 @@ ipcMain.handle('sect:submit', async (_event, baseUrl, record) => {
   return { ok: response.ok, data: await response.json() }
 })
 
-ipcMain.handle('server:default-url', () => `http://${firstLanAddress()}:3000`)
+ipcMain.handle('server:default-url', () => `http://${firstLanAddress()}:${DEFAULT_SERVER_PORT}`)
 
 app.whenReady().then(() => {
   createWindow()

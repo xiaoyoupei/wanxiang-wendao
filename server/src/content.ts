@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
+import type { Locale } from './i18n.js'
 
 export type StoryHotspot = { id: string; label: string; kind: 'evidence' | 'clue' | 'npc'; x: number; y: number; evidence: string }
 export type StoryTask = { id: string; title: string; detail: string; reward: number }
@@ -37,14 +38,15 @@ async function readJson<T>(url: URL): Promise<T> {
   return JSON.parse(await readFile(url, 'utf8')) as T
 }
 
-export async function loadSeason() {
-  const manifest = await readJson<SeasonManifest>(new URL('manifest.json', seasonRoot))
-  const chapters = await Promise.all(manifest.chapters.map((name) => readJson<StoryChapter>(new URL(`chapters/${name}`, seasonRoot))))
+export async function loadSeason(locale: Locale = 'zh-CN') {
+  const contentRoot = locale === 'en-US' ? new URL('locales/en-US/', seasonRoot) : seasonRoot
+  const manifest = await readJson<SeasonManifest>(new URL('manifest.json', contentRoot))
+  const chapters = await Promise.all(manifest.chapters.map((name) => readJson<StoryChapter>(new URL(`chapters/${name}`, contentRoot))))
   return { ...manifest, chapters }
 }
 
-export async function loadDataset(name: string) {
-  const season = await loadSeason()
+export async function loadDataset(name: string, locale: Locale = 'zh-CN') {
+  const season = await loadSeason(locale)
   if (name !== season.dataset.name) return null
   const content = await readFile(new URL(`datasets/${name}`, seasonRoot), 'utf8')
   return { ...season.dataset, content, sha256: createHash('sha256').update(content).digest('hex') }

@@ -1,0 +1,21 @@
+{
+  "id": "season-001",
+  "title": "Ledger Shadows",
+  "subtitle": "Anomalous Transaction Investigation in the Wanxiang Sect Outer Court",
+  "projectId": "python-data-insight",
+  "version": "1.0.0",
+  "dataset": {
+    "name": "ledger_anomalies.csv",
+    "version": "2026.07",
+    "description": "An anonymized Outer Court materials ledger containing duplicates, missing values, anomalous amounts, and suspicious-transaction labels."
+  },
+  "chapters": ["day-01.json", "day-02.json", "day-03.json", "day-04.json", "day-05.json"],
+  "weeklyChallenge": {
+    "id": "ledger-weekly-001",
+    "title": "Weekly Challenge · True and False Ledgers",
+    "summary": "Implement audit_transactions to identify transaction IDs that require review.",
+    "entryFunction": "audit_transactions",
+    "rewardTitle": "Clear-Sight Recorder",
+    "maxScore": 100
+  }
+}
